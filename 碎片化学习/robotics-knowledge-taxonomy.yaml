@@ -1,0 +1,149 @@
+# 机器人系统工程师理论知识分类字典
+# 用途：供 AI 对知识碎片 / 学习总结按「学科 → 细分领域」自动归类
+# 对齐用户偏好：控制理论 → 电气 → 机械 → 闭环验证
+
+version: "1.0"
+updated: "2026-12-12"
+purpose: "机器人系统工程师所需的工程学、物理与数学理论知识分类字典"
+
+usage_notes:
+  - "优先按细分领域 id 精确匹配；不确定时用 keywords 辅助判断。"
+  - "一条知识可同时命中多个细分领域，主分类取最核心者，其余记为 secondary。"
+  - "与本仓库知识碎片模板的 layer 字段独立：本字典管学科归属，layer 管机器人系统层次。"
+
+disciplines:
+  - id: engineering
+    name: 工程学
+    subfields:
+      - id: control-theory
+        name: 控制理论
+        description: "反馈、稳定性、建模与调节；含经典控制、现代控制与非线性/先进控制。"
+        keywords: ["PID", "状态空间", "稳定性", "传递函数", "鲁棒控制", "MPC"]
+      - id: motion-control
+        name: 运动控制
+        description: "伺服系统的位置/速度/力矩环、轨迹插补、前馈与多轴协同。"
+        keywords: ["伺服", "三环", "插补", "前馈", "轨迹规划", "电子齿轮"]
+      - id: electrical-drive
+        name: 电机与电气驱动
+        description: "直流/交流/伺服/步进电机原理、驱动器、逆变器与 PWM 调制。"
+        keywords: ["电机", "驱动器", "逆变器", "PWM", "FOC", "伺服电机"]
+      - id: circuits-power
+        name: 电路与电力电子
+        description: "模拟/数字电路、电源设计、功率器件、信号调理与保护。"
+        keywords: ["运放", "电源", "MOSFET", "电路", "信号调理", "EMC"]
+      - id: sensors-measurement
+        name: 传感器与测量
+        description: "编码器、IMU、力/力矩、视觉与触觉传感器的原理、标定与误差。"
+        keywords: ["编码器", "IMU", "力传感器", "标定", "测量误差", "分辨率"]
+      - id: signal-processing
+        name: 信号与数字信号处理
+        description: "采样、滤波、频谱分析、噪声建模与实时信号调理。"
+        keywords: ["采样", "滤波", "FFT", "噪声", "传递函数", "数字信号处理"]
+      - id: embedded-realtime
+        name: 嵌入式与实时系统
+        description: "微控制器、RTOS、中断、实时性、总线与固件架构。"
+        keywords: ["MCU", "RTOS", "中断", "实时性", "CAN", "EtherCAT"]
+      - id: computer-vision
+        name: 计算机视觉与感知
+        description: "成像模型、标定、特征提取、立体视觉、点云与目标识别。"
+        keywords: ["相机标定", "特征提取", "立体视觉", "点云", "目标检测", "SLAM"]
+      - id: robotics-planning
+        name: 机器人运动规划与决策
+        description: "路径/轨迹规划、碰撞检测、任务规划、抓取与行为决策。"
+        keywords: ["路径规划", "轨迹", "碰撞检测", "任务规划", "抓取", "状态机"]
+      - id: machine-learning
+        name: 人工智能与机器学习
+        description: "监督/无监督/强化学习、神经网络与深度学习在感知和决策中的应用。"
+        keywords: ["神经网络", "深度学习", "强化学习", "分类", "聚类", "策略"]
+      - id: mechanical-design
+        name: 机械设计与机构学
+        description: "机构构型、强度刚度、传动、有限元、公差与结构设计。"
+        keywords: ["机构", "刚度", "强度", "有限元", "公差", "传动"]
+      - id: manufacturing-dfm
+        name: 制造工艺与可制造性设计
+        description: "机加工、装配、表面处理、工艺路径与面向制造/成本的设计约束。"
+        keywords: ["机加工", "DFM", "装配", "表面处理", "工艺", "成本"]
+      - id: systems-engineering
+        name: 系统工程与可靠性
+        description: "需求分析、系统架构、验证确认、故障树、可靠性与安全。"
+        keywords: ["需求", "架构", "V&V", "故障树", "可靠性", "功能安全"]
+      - id: communication-network
+        name: 通信与网络
+        description: "串行通信、现场总线、无线通信、时间同步与网络延迟。"
+        keywords: ["UART", "CAN", "EtherCAT", "无线通信", "时间同步", "延迟"]
+      - id: human-robot-interaction
+        name: 人机交互与协作安全
+        description: "示教、协作机器人、人机界面、安全标准与交互体验。"
+        keywords: ["HRI", "协作机器人", "示教", "安全标准", "人机界面"]
+
+  - id: physics
+    name: 物理
+    subfields:
+      - id: classical-mechanics
+        name: 经典力学
+        description: "牛顿定律、功与能、动量与守恒律；机器人受力和运动的基础。"
+        keywords: ["牛顿定律", "功", "能", "动量", "守恒"]
+      - id: rigid-body-dynamics
+        name: 刚体与多体动力学
+        description: "惯性张量、牛顿-欧拉/拉格朗日方程、关节力矩与动力学参数辨识。"
+        keywords: ["惯性张量", "拉格朗日", "牛顿-欧拉", "动力学", "力矩"]
+      - id: kinematics-mechanism
+        name: 运动学与机构学
+        description: "正/逆运动学、雅可比、奇异性、自由度与机器人构型。"
+        keywords: ["正运动学", "逆运动学", "雅可比", "奇异性", "自由度", "SCARA"]
+      - id: friction-contact
+        name: 摩擦与接触力学
+        description: "摩擦模型、接触约束、润滑与磨损；影响传动、抓取和定位精度。"
+        keywords: ["摩擦", "接触", "润滑", "磨损", "库仑摩擦", "回差"]
+      - id: vibration-dynamics
+        name: 振动与结构动力学
+        description: "固有频率、阻尼、共振与抑振；影响机械刚度与轨迹跟踪精度。"
+        keywords: ["固有频率", "阻尼", "共振", "振动", "模态", "刚度"]
+      - id: thermodynamics
+        name: 热力学与传热
+        description: "热传导、对流、散热与温升；用于电机、驱动器和电子系统热管理。"
+        keywords: ["热传导", "对流", "散热", "温升", "热管理", "热膨胀"]
+      - id: electromagnetism
+        name: 电磁学
+        description: "电场、磁场、电磁感应与麦克斯韦方程；电机和传感器的物理基础。"
+        keywords: ["电磁感应", "磁场", "电感", "电机原理", "EMC"]
+      - id: optics-imaging
+        name: 光学与成像
+        description: "几何光学、镜头模型、光照与成像误差；机器视觉的物理基础。"
+        keywords: ["镜头", "成像", "光照", "相机模型", "畸变", "光学"]
+
+  - id: mathematics
+    name: 数学
+    subfields:
+      - id: linear-algebra
+        name: 线性代数
+        description: "向量空间、矩阵运算、特征值与分解；用于位姿、变换和最小二乘。"
+        keywords: ["矩阵", "特征值", "SVD", "向量空间", "齐次变换", "最小二乘"]
+      - id: calculus-analysis
+        name: 微积分与数学分析
+        description: "极限、导数、积分与多元函数；用于运动学/动力学建模与优化。"
+        keywords: ["导数", "积分", "偏导", "梯度", "泰勒展开"]
+      - id: probability-statistics
+        name: 概率论与数理统计
+        description: "随机过程、估计、分布与假设检验；用于传感不确定性与状态估计。"
+        keywords: ["概率", "分布", "估计", "卡尔曼滤波", "粒子滤波", "统计"]
+      - id: optimization
+        name: 优化理论
+        description: "凸优化、非线性优化、约束优化与梯度方法；用于规划、标定与控制。"
+        keywords: ["凸优化", "非线性优化", "梯度下降", "最小二乘", "约束优化", "代价函数"]
+      - id: differential-equations
+        name: 微分方程与动力系统
+        description: "常/偏微分方程、稳定性与相平面；描述系统随时间演化的行为。"
+        keywords: ["微分方程", "ODE", "稳定性", "相平面", "动态系统"]
+      - id: numerical-methods
+        name: 数值分析与计算方法
+        description: "数值线性代数、插值、积分与迭代求解；支撑仿真和实时计算。"
+        keywords: ["数值积分", "插值", "迭代", "矩阵分解", "数值稳定性"]
+      - id: discrete-graph
+        name: 离散数学与图论
+        description: "图搜索、树、逻辑与组合；用于任务规划、拓扑地图与决策结构。"
+        keywords: ["图搜索", "A*", "树", "逻辑", "拓扑", "组合"]
+      - id: information-theory
+        name: 信息论
+        description: "熵、互信息、信道容量与编码；用于通信、感知与数据压缩。"
+        keywords: ["熵", "互信息", "信道容量", "编码", "压缩"]
